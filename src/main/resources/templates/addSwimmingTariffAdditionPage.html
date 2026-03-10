@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Swimming Tariff additions page</title>
+</head>
+<body>
+
+<h1>Add new Swimming Tariff addition:</h1>
+<h2>------  Name  -------  Extra Payment  --  Choice ID of Swimming Tariff required this addition</h2>
+
+<form method="post" action="/addSwimmingTariffAdditions">
+    <input type="text" name="name" required>
+    <input type="number" name="extraPayment" required>
+
+    <label for="selectChoice"></label>
+    <select name="selectChoice" id="selectChoice">
+        <option th:each="i : ${tariffs}" th:value="${i}" th:text="${i}"></option>
+    </select>
+
+    <button type="submit" class="no-paragraph">Enter info</button>
+</form>
+
+</body>
+</html>
