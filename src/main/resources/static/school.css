@@ -1,0 +1,71 @@
+.mainPageBack {
+    background-color: bisque;
+}
+
+.schoolImg {
+    width: 1000px;
+    height: 700px;
+}
+.mainText {
+    font-family: "Arial Black";
+    color: brown;
+}
+
+.backText {
+    font-family: "Bookman Old Style";
+    color: darkmagenta;
+}
+
+.pagesColor {
+    background-color: lightsteelblue;
+}
+
+.studentImg {
+    width:900px;
+    height:600px;
+}
+
+.check {
+    font-size: 40px;
+    color: deeppink;
+}
+
+.tableSign {
+    font-family: "Copperplate Gothic Bold";
+    color: darkblue;
+}
+
+.tableWords {
+    font-family: "Californian FB";
+    color: crimson;
+}
+
+.tableStage {
+    background-color: floralwhite;
+}
+
+.clear {
+    font-size: 90px;
+    font-family: "Bernard MT Condensed";
+    color: darkred;
+}
+
+.first {
+    background-color: lightcoral;
+}
+
+.second {
+    background-color: lightblue;
+}
+
+.third {
+    background-color: lightsalmon;
+}
+
+.four {
+    background-color: darkseagreen;
+}
+
+.whiteStage {
+    background-color: whitesmoke;
+}

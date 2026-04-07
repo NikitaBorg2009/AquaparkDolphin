@@ -1,10 +1,12 @@
 package com.example.AquaparkDolphin.controllers;
 
-import com.example.AquaparkDolphin.entity.Customer;
-import com.example.AquaparkDolphin.repos.CustomerRepository;
+import com.example.AquaparkDolphin.repos.*;
+import com.example.AquaparkDolphin.services.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -14,8 +16,99 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class CustomerController {
     @Autowired
-    private CustomerRepository customerRepository;
+    CustomerService customerService;
 
+    @GetMapping("/getAddMoneyAccountPage")
+    public String getAddMoneyAccountPage() {
+
+        //Вопрос по реализации в проекте связанной с пополнения кошелька картой
+
+        return "addMoneyAccountPage";
+    }
+
+    @PostMapping("/addMoneyAccount")
+    public String addMoneyAccount(@RequestParam("money") int money) {
+        customerService.addMoneyAccount(money);
+
+        //Вопрос по реализации в проекте связанной с пополнения кошелька картой
+
+        return "accessAcceptedAddMoneyPage";
+    }
+
+    @GetMapping("/buyBowlingTariff/{id}")
+    public String buyBowlingTariff(@PathVariable int id) {
+        if (customerService.buyBowlingTariff(id)) {
+            return "boughtCorrectItemPage";
+        }
+
+        return "notEnoughMoneyPage";
+    }
+
+    @GetMapping("/buyGymTariff/{id}")
+    public String buyGymTariff(@PathVariable int id) {
+        if (customerService.buyGymTariff(id)) {
+            return "customerMenuPage";
+        }
+
+        return "notEnoughMoneyPage";
+    }
+
+    @GetMapping("/buySwimmingTariff/{id}")
+    public String buySwimmingTariff(@PathVariable int id) {
+        if (customerService.buySwimmingTariff(id)) {
+            return "customerMenuPage";
+        }
+
+        return "notEnoughMoneyPage";
+    }
+
+    @GetMapping("/buySwimmingTariffAddition/{id}")
+    public String buySwimmingTariffAddition(@PathVariable int id) {
+        if (customerService.buySwimmingTariffAddition(id)) {
+            return "customerMenuPage";
+        }
+
+        return "notEnoughMoneyPage";
+    }
+
+    @GetMapping("/getFindTariffTypePage")
+    public String getFindTariffTypePage(Model model) {
+        model.addAttribute("bowling", customerService.findAllBowlingTariffs());
+        model.addAttribute("swimming", customerService.findAllSwimmingTariffs());
+        model.addAttribute("gym", customerService.findAllGymTariffs());
+
+        return "findTariffTypePage";
+    }
+
+    /**
+     * Метод перекидывает пользователя на страницу для изменения данных о покупателях в таблице <strong>customer</strong>
+     *
+     * @return представление страницы для изменения данных о покупателях
+     */
+    @GetMapping("/getSetCustomerInfoPage")
+    public String getSetCustomerInfoPage() {
+        return "setCustomerInfoPage";
+    }
+
+    /**
+     * Метод изменяет данные о пользователе в таблице <strong>customer</strong>
+     *
+     * @param login       новый логин
+     * @param password    новый пароль
+     * @param name        новое имя
+     * @param surname     новая фамилия
+     * @param phoneNumber новый номер телефона
+     * @return представление страницы, которая отвечает за интерфейс меню для покупателей
+     */
+    @PostMapping("/setCustomerInfo")
+    public String setCustomerInfo(@RequestParam("login") String login, @RequestParam("password") String password,
+                                  @RequestParam("name") String name, @RequestParam("surname") String surname,
+                                  @RequestParam("phoneNumber") String phoneNumber) {
+
+        customerService.setCustomer(login, password, name, surname, phoneNumber);
+
+        return "customerMenuPage";
+    }
 
     /**
      * Метод перекидывает пользователя на страницу для добавления в таблицу <strong>customer</strong> нового клиента
@@ -37,17 +130,42 @@ public class CustomerController {
      * @return представление страницы, которая отвечает за добавление нового клиента
      */
     @PostMapping("/addCustomer")
-    public String addCustomer(@RequestParam("name") String name, @RequestParam("surname") String surname,
+    public String addCustomer(@RequestParam("login") String login, @RequestParam("password") String password,
+                              @RequestParam("name") String name, @RequestParam("surname") String surname,
                               @RequestParam("phoneNumber") String phoneNumber, @RequestParam("pocket") int pocket) {
-        Customer customer = new Customer();
-
-        customer.setName(name);
-        customer.setSurname(surname);
-        customer.setPocket(pocket);
-        customer.setPhoneNumber(phoneNumber);
-
-        customerRepository.save(customer);
+        customerService.addCustomer(login, password, name, surname, phoneNumber, pocket);
 
         return "addCustomerPage";
+    }
+
+    /**
+     * Метод перекидывает пользователя на главную страницу авторизации аквапарка
+     *
+     * @return представление страницы, которая отвечает за интерфейс авторизации или создания нового аккаунта
+     */
+    @GetMapping("/start")
+    public String getAuthPage() {
+        return "authPage";
+    }
+
+    /**
+     * Метод проверяет аккаунт пользователя, кем он является: администратором или покупателем. Если пользователь ввёл
+     * неправильно данные или таких нет в таблицах, то возвращается ошибка
+     *
+     * @param login    логин пользователя
+     * @param password пароль пользователя
+     * @return представление страницы <strong>customerMenuPage</strong>, если это аккаунт покупателя или
+     * <strong>adminMenuPage</strong>, если это аккаунт администратора. В противном случае - представление страницы
+     * <strong>accessDeniedPage</strong> - ошибка входа
+     */
+    @PostMapping("/checkAccount")
+    public String checkAccount(@RequestParam("login") String login, @RequestParam("password") String password) {
+        if (customerService.checkUserAccount(login, password) == 1) {
+            return "customerMenuPage";
+        } else if (customerService.checkUserAccount(login, password) == 2) {
+            return "adminMenuPage";
+        }
+
+        return "accessDeniedPage";
     }
 }

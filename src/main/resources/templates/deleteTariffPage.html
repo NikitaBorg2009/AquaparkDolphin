@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Tariff Page</title>
+</head>
+<body>
+
+<hr>
+<h1>For deleting tariff you need enter its ID and type of it below</h1>
+<hr>
+
+<form method="post" action="/deleteTariff">
+    <input type="number" name="id" required>
+
+    <label for="selectType"></label>
+    <select name="selectType" id="selectType">
+        <option>1) Bowling Tariff</option>
+        <option>2) Swimming Tariff</option>
+        <option>3) Gym Tariff</option>
+    </select>
+
+    <button type="submit" class="no-paragraph">Enter info</button>
+</form>
+
+</body>
+</html>

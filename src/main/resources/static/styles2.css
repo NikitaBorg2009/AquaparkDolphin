@@ -1,0 +1,16 @@
+body {
+    /* Путь к вашей картинке */
+    background-image: url('images/aquapark2.jpeg');
+
+    /* Картинка не повторяется */
+    background-repeat: no-repeat;
+
+    /* Картинка растягивается по размеру окна */
+    background-size: cover;
+
+    /* Картинка центрируется */
+    background-position: center;
+
+    /* Картинка остается на месте при прокрутке */
+    background-attachment: fixed;
+}

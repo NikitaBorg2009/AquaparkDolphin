@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Find your Tariff</title>
+    <link rel="stylesheet" href="/school.css"/>
+</head>
+<body>
+<hr>
+<h1 class="tableSign">Bowling Tariffs</h1>
+<hr>
+
+<div th:unless="${bowling.isEmpty()}">
+  <table border=3px align="center">
+    <thead>
+    <tr>
+      <th class="four"><h2>Tariff's ID</h2></th>
+      <th class="first"><h2>Tariff's name</h2></th>
+      <th class="second"><h2>Tariff's price</h2></th>
+      <th class="third"><h2>Tariff's time</h2></th>
+      <th class="four"><h2>Action</h2></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <div th:each="b1:${bowling}">
+      <tr>
+        <td class="whiteStage"><h3 th:text="${b1.getId()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${b1.getName()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${b1.getPrice()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${b1.getTime()}"></h3></td>
+        <td class="whiteStage"><h3><a th:href="@{/buyBowlingTariff/{id}(id=${b1.getId()})}">Buy</a></h3></td>
+      </tr>
+    </div>
+
+    </tbody>
+  </table>
+</div>
+<div th:if="${bowling.isEmpty()}">
+  <h1 class="clear">No Bowling Tariffs</h1>
+</div>
+
+
+
+<hr>
+<h1 class="tableSign">Gym Tariffs</h1>
+<hr>
+
+<div th:unless="${gym.isEmpty()}">
+  <table border=3px align="center">
+    <thead>
+    <tr>
+      <th class="four"><h2>Tariff's ID</h2></th>
+      <th class="first"><h2>Tariff's name</h2></th>
+      <th class="second"><h2>Tariff's price</h2></th>
+      <th class="third"><h2>Tariff's time</h2></th>
+      <th class="first"><h2>Tariff's Group Training info</h2></th>
+      <th class="second"><h2>Action</h2></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <div th:each="g1:${gym}">
+      <tr>
+        <td class="whiteStage"><h3 th:text="${g1.getId()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${g1.getName()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${g1.getPrice()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${g1.getTime()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${g1.getIsItTGroupTraining()}"></h3></td>
+        <td class="whiteStage"><h3><a th:href="@{/buyGymTariff/{id}(id=${g1.getId()})}">Buy</a></h3></td>
+      </tr>
+    </div>
+
+    </tbody>
+  </table>
+</div>
+<div th:if="${gym.isEmpty()}">
+  <h1 class="clear">No Gym Tariffs</h1>
+</div>
+
+
+
+<hr>
+<h1 class="tableSign">Swimming Tariffs</h1>
+<hr>
+
+<div th:unless="${swimming.isEmpty()}">
+  <table border=3px align="center">
+    <thead>
+    <tr>
+      <th class="four"><h2>Tariff's ID</h2></th>
+      <th class="first"><h2>Tariff's name</h2></th>
+      <th class="second"><h2>Tariff's price</h2></th>
+      <th class="third"><h2>Tariff's time</h2></th>
+      <th class="first"><h2>Tariff's Addition name</h2></th>
+      <th class="four"><h2>Tariff's Addition price</h2></th>
+      <th class="second"><h2>Action</h2></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <div th:each="s1:${swimming}">
+      <tr>
+        <td class="whiteStage"><h3 th:text="${s1.getId()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${s1.getName()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${s1.getPrice()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${s1.getTime()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${s1.getSwimmingTariffAddition().getName()}"></h3></td>
+        <td class="whiteStage"><h3 th:text="${s1.getSwimmingTariffAddition().getExtraPayment()}"></h3></td>
+        <td class="whiteStage"><h3><a th:href="@{/buySwimmingTariff/{id}(id=${s1.getId()})}">Buy</a></h3></td>
+      </tr>
+    </div>
+
+    </tbody>
+  </table>
+</div>
+<div th:if="${swimming.isEmpty()}">
+  <h1 class="clear">No Swimming Tariffs</h1>
+</div>
+
+</body>
+</html>

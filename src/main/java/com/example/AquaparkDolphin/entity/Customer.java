@@ -19,6 +19,8 @@ public class Customer {
     private String surname;
     private String phoneNumber;
     private int pocket;
+    private String login;
+    private String password;
 
     @ManyToOne
     @JoinColumn(name = "tariff_id")

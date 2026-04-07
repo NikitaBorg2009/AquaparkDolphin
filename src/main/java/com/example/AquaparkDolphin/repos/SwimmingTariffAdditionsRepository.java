@@ -9,5 +9,5 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface SwimmingTariffAdditionsRepository extends CrudRepository<SwimmingTariffAdditions, String> {
-
+    SwimmingTariffAdditions findSwimmingTariffAdditionsById(int id);
 }

@@ -3,19 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <title>Add Customer page</title>
+    <link rel="stylesheet" href="/styles2.css">
 </head>
 <body>
-
-<h1>Add new Customer:</h1>
-
-<h2>------  Name  ----------  Surname  ------  Phone number  ------  Pocket  ------</h2>
-<form method="post" action="/addCustomer">
-    <input type="text" name="name" required>
-    <input type="text" name="surname" required>
-    <input type="text" name="phoneNumber" required>
-    <input type="number" name="pocket" required>
-
-    <button type="submit" class="no-paragraph">Enter info</button>
+<hr>
+<center><h1>Создать новый аккаунт</h1></center>
+<hr>
+<br>
+<br>
+<form class="row g-3" method="post" action="/addCustomer">
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-md-6">
+            <label for="inputLogin4" class="form-label">
+                Введите ваш логин:
+            </label>
+            <input type="email" class="form-control" id="inputLogin4" name="login" required placeholder="user1234">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-md-6">
+            <label for="inputPassword4" class="form-label">Введите пароль:</label>
+            <input type="password" class="form-control" id="inputPassword4" name="password" required
+                   placeholder="password1234">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-12">
+            <label for="inputName" class="form-label">Ваше имя:</label>
+            <input type="text" class="form-control" id="inputName">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-12">
+            <label for="inputSurname2" class="form-label">Ваша фамилия:</label>
+            <input type="text" class="form-control" id="inputSurname2">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-md-6">
+            <label for="inputPhoneNumber" class="form-label">Ваш номер телефона:</label>
+            <input type="text" class="form-control" id="inputPhoneNumber" placeholder="+7 (315) 113-22-33">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-md-2">
+            <label for="inputMoney" class="form-label">Баланс на карте:</label>
+            <input type="text" class="form-control" id="inputMoney">
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center; scale: round(2)">
+        <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="gridCheck">
+                <label class="form-check-label" for="gridCheck">
+                    Проверить меня
+                </label>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div style="text-align: center;">
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Войти в систему</button>
+        </div>
+    </div>
 </form>
 
 </body>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Authorisation page</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<hr>
+<center><h1 style="background:linear-gradient(45deg, #00CED1, #FF00FF)">Welcome to the Authorisation page Aquapark Dolphin. </h1></center>
+<hr>
+<br>
+<h2>If you have an account, then you can enter it</h2>
+
+<h2>------  Login  -----------  Password  ---</h2>
+<form method="post" action="/checkAccount">
+    <label>
+        <input type="text" name="login" required>
+    </label>
+    <label>
+        <input type="text" name="password" required>
+    </label>
+
+    <button type="submit" class="no-paragraph">Enter info</button>
+</form>
+
+<hr>
+<h1>If you don't have account? Then click here below!</h1>
+<hr>
+
+<form method="get" action="/getAddCustomerPage">
+    <button type="submit" class="no-paragraph">Create new Account</button>
+</form>
+
+</body>
+</html>

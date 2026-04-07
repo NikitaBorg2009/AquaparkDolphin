@@ -12,5 +12,5 @@ import lombok.Setter;
 @Setter
 public class SwimmingTariff extends Tariffs {
     @OneToOne(mappedBy = "swimmingTariffAddition")
-    private SwimmingTariffAdditions swimmingTariffAdditions;
+    private SwimmingTariffAdditions swimmingTariffAddition;
 }

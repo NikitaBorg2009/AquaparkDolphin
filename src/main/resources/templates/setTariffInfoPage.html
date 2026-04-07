@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Set Tariff Information page</title>
+</head>
+<body>
+<hr>
+<h1>Change Tariff info below</h1>
+<hr>
+
+<h2>----- Old ID ------ Tariff Type ------- Name ------------- Price -------- Time (in hours) - Group Training info For
+    Gym Tariff
+    (Yes/No) </h2>
+<form method="post" action="/setTariffInfo">
+    <input type="number" name="id" required>
+
+    <label for="selectType"></label>
+    <select name="selectType" id="selectType">
+        <option>1) Bowling Tariff</option>
+        <option>2) Swimming Tariff</option>
+        <option>3) Gym Tariff</option>
+    </select>
+
+    <input type="text" name="name" required>
+    <input type="number" name="price" required>
+    <input type="number" name="time" required>
+
+    <label for="selectChoice"></label>
+    <select name="selectChoice" id="selectChoice">
+        <option>Yes</option>
+        <option>No</option>
+    </select>
+
+    <button type="submit" class="no-paragraph">Enter info</button>
+</form>
+
+</body>
+</html>
