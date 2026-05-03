@@ -21,6 +21,7 @@ public class Customer {
     private int pocket;
     private String login;
     private String password;
+    private String swimmingTariffAdditionAccess;
 
     @ManyToOne
     @JoinColumn(name = "tariff_id")

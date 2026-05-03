@@ -10,8 +10,13 @@
 <hr>
 
 <form method="post" action="/addMoneyAccount">
-  <input type="number" name="money" required>
-  <button type="submit" class="no-paragraph">Add money</button>
+    <label for="selectBank"></label>
+    <select name="selectBank" id="selectBank">
+        <option th:each="i : ${banks}" th:value="${i}" th:text="${i}"></option>
+    </select>
+    <input type="number" name="numberCard" required>
+    <input type="number" name="money" required>
+    <button type="submit" class="no-paragraph">Add money</button>
 </form>
 </body>
 </html>

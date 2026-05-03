@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buy swimming tariff addition</title>
+</head>
+<body>
+<h1>You successfully received a Swimming Tariff, if you want to buy additions then scroll down</h1>
+<hr>
+<h1 class="tableSign">Swimming Tariff Additions</h1>
+<hr>
+
+<div th:unless="${swimming.isEmpty()}">
+    <table border=3px align="center">
+        <thead>
+        <tr>
+            <th class="four"><h2>Swimming Tariff Addition's ID</h2></th>
+            <th class="first"><h2>Swimming Tariff name</h2></th>
+            <th class="second"><h2>Swimming Tariff extra payment</h2></th>
+            <th class="third"><h2>Swimming Tariff's IDs of this Additions</h2></th>
+            <th class="second"><h2>Action</h2></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <div th:each="s1:${swimming}">
+            <tr>
+                <td class="whiteStage"><h3 th:text="${s1.getId()}"></h3></td>
+                <td class="whiteStage"><h3 th:text="${s1.getName()}"></h3></td>
+                <td class="whiteStage"><h3 th:text="${s1.getExtraPayment()}"></h3></td>
+                <td class="whiteStage"><h3 th:text="${s1.getSwimmingTariffAddition().getId()}"></h3></td>
+                <td class="whiteStage"><h3><a th:href="@{/buySwimmingTariff/{id}(id=${s1.getId()})}">Buy</a></h3></td>
+            </tr>
+        </div>
+
+        </tbody>
+    </table>
+</div>
+<div th:if="${swimming.isEmpty()}">
+    <h1 class="clear">No Swimming Tariff Additions</h1>
+</div>
+
+<hr>
+<h2>If you don't need Swimming Tariff Addition, then click below</h2>
+<hr>
+<form method="get" action="/getSkipBuyingSwimmingTariffAddition">
+    <button type="submit" class="no-paragraph">Skip</button>
+</form>
+</body>
+</html>

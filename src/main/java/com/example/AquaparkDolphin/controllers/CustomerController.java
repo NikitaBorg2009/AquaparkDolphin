@@ -18,23 +18,52 @@ public class CustomerController {
     @Autowired
     CustomerService customerService;
 
-    @GetMapping("/getAddMoneyAccountPage")
-    public String getAddMoneyAccountPage() {
+    /**
+     * Метод позволяет пропустить покупку Дополнительной услуги при покупках Плавательного тарифа
+     *
+     * @return представление страницы панели для клиентов
+     */
+    @GetMapping("/getSkipBuyingSwimmingTariffAddition")
+    public String skipBuyingSwimmingTariffAddition() {
+        return "customerMenuPage";
+    }
 
-        //Вопрос по реализации в проекте связанной с пополнения кошелька картой
+    /**
+     * Метод перекидывает пользователя на страницу пополнения баланса кошелька аккаунта
+     *
+     * @return представление страницы <strong>addMoneyAccountPage</strong> пополнение кошелька аккаунта
+     */
+    @GetMapping("/getAddMoneyAccountPage")
+    public String getAddMoneyAccountPage(Model model) {
+        model.addAttribute("banks", customerService.returnBanks());
 
         return "addMoneyAccountPage";
     }
 
+    /**
+     * Метод осуществляет за пополнение баланса кошелька аккаунта
+     *
+     * @param money нужная сумма, которую необходимо внести в кошелёк
+     * @return представление страницы успешного пополнения баланса кошелька аккаунта
+     */
     @PostMapping("/addMoneyAccount")
-    public String addMoneyAccount(@RequestParam("money") int money) {
-        customerService.addMoneyAccount(money);
+    public String addMoneyAccount(@RequestParam("selectBank") String bank, @RequestParam("numberCard") int numberCard,
+                                  @RequestParam("money") int money) {
 
-        //Вопрос по реализации в проекте связанной с пополнения кошелька картой
+        if (customerService.addMoneyAccount(bank, numberCard, money)) {
+            return "accessAcceptedAddMoneyPage";
+        }
 
-        return "accessAcceptedAddMoneyPage";
+
+        return "errorAddMoneyAccountPage";
     }
 
+    /**
+     * Метод осуществляет покупку тарифа для Боулинга в аквапарке
+     *
+     * @param id ID тарифа для Боулинга
+     * @return представление страницы одобрения, если покупка завершена успешно, иначе ошибку
+     */
     @GetMapping("/buyBowlingTariff/{id}")
     public String buyBowlingTariff(@PathVariable int id) {
         if (customerService.buyBowlingTariff(id)) {
@@ -44,33 +73,61 @@ public class CustomerController {
         return "notEnoughMoneyPage";
     }
 
+    /**
+     * Метод осуществляет покупку тарифа для Тренажёрного зала в аквапарке
+     *
+     * @param id ID тарифа для Тренажёрного зала
+     * @return представление страницы одобрения, если покупка завершена успешно, иначе ошибку
+     */
     @GetMapping("/buyGymTariff/{id}")
     public String buyGymTariff(@PathVariable int id) {
         if (customerService.buyGymTariff(id)) {
-            return "customerMenuPage";
+            return "boughtCorrectItemPage";
         }
 
         return "notEnoughMoneyPage";
     }
 
+    /**
+     * Метод осуществляет покупку Плавательного тарифа в аквапарке
+     *
+     * @param id    ID плавательного тарифа
+     * @param model осуществляет передачу списка Дополнительных услуг к плавательному тарифу на странице
+     *              <strong>buySwimmingTariffAdditionPage</strong>
+     * @return представление страницы покупки Дополнительных услуг к плавательному тарифу, если покупка завершена
+     * успешно, иначе ошибку
+     */
     @GetMapping("/buySwimmingTariff/{id}")
-    public String buySwimmingTariff(@PathVariable int id) {
+    public String buySwimmingTariff(@PathVariable int id, Model model) {
         if (customerService.buySwimmingTariff(id)) {
-            return "customerMenuPage";
+            model.addAttribute("swimming", customerService.findAllSwimmingTariffAdditions());
+            return "buySwimmingTariffAdditionPage";
         }
 
         return "notEnoughMoneyPage";
     }
 
+    /**
+     * Метод осуществляет покупку Дополнительных услуг к плавательному тарифу в аквапарке
+     *
+     * @param id ID дополнительной услуги к плавательному тарифу
+     * @return представление страницы одобрения, если покупка завершена успешно, иначе ошибку
+     */
     @GetMapping("/buySwimmingTariffAddition/{id}")
     public String buySwimmingTariffAddition(@PathVariable int id) {
         if (customerService.buySwimmingTariffAddition(id)) {
-            return "customerMenuPage";
+            return "boughtCorrectItemPage";
         }
 
         return "notEnoughMoneyPage";
     }
 
+    /**
+     * Метод перекидывает пользователя на страницу с таблицами всех видов тарифов аквапарка
+     *
+     * @param model отвечает за передачу всех списков тарифов каждого тарифа на эту страницу
+     * @return представление страницы <strong>findTariffTypePage</strong>
+     */
     @GetMapping("/getFindTariffTypePage")
     public String getFindTariffTypePage(Model model) {
         model.addAttribute("bowling", customerService.findAllBowlingTariffs());

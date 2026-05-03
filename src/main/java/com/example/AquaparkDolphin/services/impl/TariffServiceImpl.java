@@ -40,9 +40,9 @@ public class TariffServiceImpl implements TariffService {
     }
 
     @Override
-    public void deleteSwimmingTariffAddition(int idTariff) {
+    public void deleteSwimmingTariffAddition(int idSwimmingTariffAddition) {
         swimmingTariffAdditionsRepository.
-                delete(swimmingTariffAdditionsRepository.findSwimmingTariffAdditionsById(idTariff));
+                delete(swimmingTariffAdditionsRepository.findSwimmingTariffAdditionsById(idSwimmingTariffAddition));
     }
 
     @Override

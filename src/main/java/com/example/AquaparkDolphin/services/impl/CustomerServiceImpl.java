@@ -7,6 +7,7 @@ import com.example.AquaparkDolphin.services.CustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -24,6 +25,8 @@ public class CustomerServiceImpl implements CustomerService {
     private SwimmingTariffAdditionsRepository swimmingTariffAdditionsRepository;
     @Autowired
     private SwimmingTariffRepository swimmingTariffRepository;
+    @Autowired
+    private CreditCardRepository creditCardRepository;
 
     private Customer activeAccountCustomer;
 
@@ -50,9 +53,19 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void addMoneyAccount(int money) {
-        activeAccountCustomer.setPocket(activeAccountCustomer.getPocket() + money);
-        customerRepository.save(activeAccountCustomer);
+    public boolean addMoneyAccount(String bank, int numberCard, int money) {
+        CreditCard creditCard = creditCardRepository.findCreditCardByBankAndNumberCard(bank, numberCard);
+
+        if (creditCard.getMoney() >= money) {
+            activeAccountCustomer.setPocket(activeAccountCustomer.getPocket() + money);
+            creditCard.setMoney(creditCard.getMoney() - money);
+
+            customerRepository.save(activeAccountCustomer);
+
+            return true;
+        }
+
+        return false;
     }
 
     @Override
@@ -62,13 +75,7 @@ public class CustomerServiceImpl implements CustomerService {
                     findBowlingTariffsById(id).getPrice());
 
             activeAccountCustomer.setTariff(bowlingTariffRepository.findBowlingTariffsById(id));
-
-            Customer customer = customerRepository.findCustomerById(activeAccountCustomer.getId());
-            customer.setTariff(bowlingTariffRepository.findBowlingTariffsById(id));
-
-            customer.setPocket(customer.getPocket() - bowlingTariffRepository.findBowlingTariffsById(id).getPrice());
-
-            customerRepository.save(customer);
+            customerRepository.save(activeAccountCustomer);
 
             return true;
         }
@@ -87,20 +94,15 @@ public class CustomerServiceImpl implements CustomerService {
                     findSwimmingTariffBySwimmingTariffAddition(swimmingTariffAdditionsRepository.
                             findSwimmingTariffAdditionsById(id)));
 
-            Customer customer = customerRepository.findCustomerById(activeAccountCustomer.getId());
+            activeAccountCustomer.setSwimmingTariffAdditionAccess("+");
 
-            customer.setTariff(swimmingTariffRepository.
-                    findSwimmingTariffBySwimmingTariffAddition(swimmingTariffAdditionsRepository.
-                            findSwimmingTariffAdditionsById(id)));
-
-            customer.setPocket(customer.getPocket() - swimmingTariffAdditionsRepository.
-                    findSwimmingTariffAdditionsById(id).getExtraPayment());
-
-            customerRepository.save(customer);
+            customerRepository.save(activeAccountCustomer);
 
             return true;
 
         }
+
+        skipBuyingSwimmingTariffAddition();
 
         return false;
     }
@@ -113,12 +115,7 @@ public class CustomerServiceImpl implements CustomerService {
 
             activeAccountCustomer.setTariff(swimmingTariffRepository.findSwimmingTariffById(id));
 
-            Customer customer = customerRepository.findCustomerById(activeAccountCustomer.getId());
-            customer.setTariff(swimmingTariffRepository.findSwimmingTariffById(id));
-
-            customer.setPocket(customer.getPocket() - swimmingTariffRepository.findSwimmingTariffById(id).getPrice());
-
-            customerRepository.save(customer);
+            customerRepository.save(activeAccountCustomer);
 
             return true;
         }
@@ -163,6 +160,11 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public List<SwimmingTariffAdditions> findAllSwimmingTariffAdditions() {
+        return swimmingTariffAdditionsRepository.findAll();
+    }
+
+    @Override
     public void setCustomer(String login, String password, String name, String surname, String phoneNumber) {
         Customer customer = customerRepository.findCustomerById(activeAccountCustomer.getId());
 
@@ -189,5 +191,22 @@ public class CustomerServiceImpl implements CustomerService {
         customer.setPhoneNumber(phoneNumber);
 
         customerRepository.save(customer);
+    }
+
+    @Override
+    public void skipBuyingSwimmingTariffAddition() {
+        activeAccountCustomer.setSwimmingTariffAdditionAccess("-");
+        customerRepository.save(activeAccountCustomer);
+    }
+
+    @Override
+    public List<String> returnBanks() {
+        List<String> banks = new ArrayList<>();
+
+        for (CreditCard cc : creditCardRepository.findAll()) {
+            banks.add(cc.getBank());
+        }
+
+        return banks;
     }
 }

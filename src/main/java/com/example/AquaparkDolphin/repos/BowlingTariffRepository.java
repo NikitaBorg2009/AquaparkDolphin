@@ -15,6 +15,4 @@ public interface BowlingTariffRepository extends CrudRepository<BowlingTariff, S
     List<BowlingTariff> findAll();
 
     BowlingTariff findBowlingTariffsById(int id);
-
-    Tariffs findGymTariffsById(int id);
 }
